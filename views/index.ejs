@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meus Cards com EJS</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <div class="container-pagina">
+    <header class="cabecalho">
+      <h1>Meus Cards Dinâmicos (Com EJS e SQL)</h1>
+      <p>Página renderizada diretamente pelo servidor Node.js usando Server-Side Rendering (SSR).</p>
+    </header>
+
+    <% if (listaCards.length === 0) { %>
+      <p style="text-align: center;">Nenhum dado encontrado na tabela do banco de dados.</p>
+    <% } else { %>
+      
+      <main class="grid-cards">
+        <!-- para percorrer lista Cards que carregou os dados do banco -->
+        <% listaCards.forEach(function(card) { %>
+          <div class="card-item">
+            <img src="<%= card.imagem %>" alt="<%= card.titulo %>" class="card-imagem">
+            <div class="card-conteudo">
+              <span class="categoria-badge-ejs"><%= card.categoria %></span>
+              <h3><%= card.titulo %></h3>
+              <p><%= card.descricao %></p>
+            </div>
+          </div>
+        <% }); %> </main>
+
+    <% } %> </div>
+
+</body>
+</html>
